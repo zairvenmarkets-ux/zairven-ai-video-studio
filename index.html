@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>ZAIRVÉN AI VIDEO STUDIO</title>
+<style>
+:root {
+  --bg:#090909;
+  --panel:#14130f;
+  --gold:#c9a96e;
+  --light:#ead6ad;
+  --text:#f5f1e8;
+  --muted:#999388;
+  --border:rgba(201,169,110,.2);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:flex}
+aside{
+  width:235px;padding:28px 18px;
+  border-right:1px solid var(--border);
+  background:#0d0d0c;flex-shrink:0;
+}
+.brand{padding:0 10px 35px}
+.brand h2{color:var(--light);letter-spacing:3px;font-size:18px}
+.brand span,.eyebrow{
+  color:var(--gold);font-size:10px;letter-spacing:3px
+}
+.nav-label{color:#777267;font-size:10px;margin:20px 10px}
+.nav-item{
+  display:block;width:100%;text-align:left;
+  padding:13px 12px;margin-bottom:5px;
+  border:1px solid transparent;border-radius:9px;
+  background:transparent;color:#aaa69c
+}
+.nav-item.active,.nav-item:hover{
+  background:rgba(201,169,110,.09);
+  border-color:var(--border);color:var(--light)
+}
+main{flex:1;min-width:0;padding:30px 4%}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;
+  padding-bottom:25px;border-bottom:1px solid var(--border)
+}
+h1{font-size:clamp(22px,4vw,34px);margin:10px 0}
+.subtitle,.welcome p{color:var(--muted);font-size:13px}
+.profile{
+  border:1px solid var(--border);padding:10px 14px;
+  border-radius:30px;color:var(--light);font-size:11px
+}
+.welcome{margin:32px 0 24px}
+.welcome h2{font-size:21px;margin-bottom:8px}
+.hero{
+  padding:28px;border:1px solid var(--border);
+  border-radius:15px;
+  background:linear-gradient(120deg,#211c13,#11110f 70%);
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;flex-wrap:wrap
+}
+.hero h2{font-size:23px}
+.hero p{color:#b1aa9b;font-size:13px;line-height:1.6}
+.gold-button{
+  background:linear-gradient(120deg,#e2c58e,#b18a4e);
+  color:#17130d;border:0;border-radius:8px;
+  padding:13px 19px;font-weight:bold
+}
+.section-head{
+  display:flex;justify-content:space-between;
+  align-items:center;margin:35px 0 17px
+}
+.section-head h2{font-size:16px}
+.section-head span{color:var(--muted);font-size:11px}
+.tools,.projects{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px
+}
+.tool-card,.project-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;padding:20px
+}
+.tool-icon{color:var(--light);font-size:24px}
+.tool-card h3,.project-card h3{font-size:14px}
+.tool-card p,.project-card p{
+  color:var(--muted);font-size:12px;line-height:1.5
+}
+.status{
+  display:inline-block;color:var(--light);
+  font-size:10px;border:1px solid var(--border);
+  padding:5px 8px;border-radius:20px
+}
+.empty{
+  color:var(--muted);font-size:13px;
+  border:1px dashed var(--border);padding:24px;
+  border-radius:12px;grid-column:1/-1
+}
+.modal{
+  display:none;position:fixed;inset:0;
+  background:#000c;align-items:center;
+  justify-content:center;padding:20px;z-index:5
+}
+.modal.open{display:flex}
+.modal-box{
+  width:100%;max-width:420px;padding:25px;
+  border:1px solid var(--border);
+  border-radius:14px;background:#151410
+}
+.modal-box input{
+  width:100%;padding:13px;margin:12px 0;
+  background:#090909;border:1px solid var(--border);
+  border-radius:8px;color:white
+}
+.secondary{
+  padding:12px 18px;color:white;background:transparent;
+  border:1px solid var(--border);border-radius:8px
+}
+footer{
+  color:#777267;font-size:10px;letter-spacing:2px;
+  margin-top:55px;padding-top:20px;
+  border-top:1px solid var(--border)
+}
+@media(max-width:850px){
+  aside{width:190px}
+  .tools,.projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .app{display:block}
+  aside{
+    width:100%;padding:17px;
+    border-right:0;border-bottom:1px solid var(--border)
+  }
+  .brand{padding:0 5px 15px}
+  .nav-label{display:none}
+  aside nav{display:flex;overflow-x:auto;gap:6px}
+  .nav-item{width:auto;white-space:nowrap;margin:0}
+  main{padding:22px 17px}
+  header{align-items:flex-start}
+  .profile{font-size:9px}
+  .hero{padding:22px}
+  .tools,.projects{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand">
+    <h2>ZAIRVÉN</h2>
+    <span>AI VIDEO STUDIO</span>
+  </div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav>
+    <button class="nav-item active" data-section="dashboard">⌂ Dashboard</button>
+    <button class="nav-item" data-section="projects">▤ My Projects</button>
+    <button class="nav-item" data-section="images">◇ Image Studio</button>
+    <button class="nav-item" data-section="video">▶ Video Studio</button>
+    <button class="nav-item" data-section="presenter">◉ AI Presenter</button>
+    <button class="nav-item" data-section="settings">⚙ Settings</button>
+  </nav>
+</aside>
+
+<main>
+<header>
+  <div>
+    <div class="eyebrow">CREATIVE INTELLIGENCE</div>
+    <h1>ZAIRVÉN AI VIDEO STUDIO</h1>
+    <div class="subtitle">Your creative production workspace.</div>
+  </div>
+  <div class="profile">PERSONAL WORKSPACE</div>
+</header>
+
+<section class="welcome">
+  <h2 id="sectionTitle">Welcome to your studio.</h2>
+  <p id="sectionDescription">Create, organize and manage your creative projects.</p>
+</section>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">YOUR CREATIVE WORKSPACE</div>
+    <h2>Bring your ideas to life.</h2>
+    <p>One studio for images, videos, AI presenters and creative production.</p>
+  </div>
+  <button class="gold-button" id="newProject">+ New Project</button>
+</section>
+
+<div class="section-head">
+  <h2>Creative tools</h2><span>STUDIO MODULES</span>
+</div>
+
+<section class="tools">
+  <article class="tool-card">
+    <div class="tool-icon">◇</div>
+    <h3>Image Studio</h3>
+    <p>Create and edit visual content with AI-powered tools.</p>
+    <span class="status">FOUNDATION</span>
+  </article>
+  <article class="tool-card">
+    <div class="tool-icon">▶</div>
+    <h3>Video Studio</h3>
+    <p>Build video creation and editing workflows.</p>
+    <span class="status">FOUNDATION</span>
+  </article>
+  <article class="tool-card">
+    <div class="tool-icon">◉</div>
+    <h3>AI Presenter</h3>
+    <p>Develop presenter, voice and script-to-video tools.</p>
+    <span class="status">FOUNDATION</span>
+  </article>
+</section>
+
+<div class="section-head">
+  <h2>Recent projects</h2><span id="projectCount">0 PROJECTS</span>
+</div>
+<section class="projects" id="projectList">
+  <div class="empty">Your projects will appear here when you create them.</div>
+</section>
+
+<footer>ZAIRVÉN AI VIDEO STUDIO · CREATIVE PRODUCTION</footer>
+</main>
+</div>
+
+<div class="modal" id="projectModal">
+  <div class="modal-box">
+    <div class="eyebrow">NEW WORKSPACE PROJECT</div>
+    <h2>Create a project</h2>
+    <input id="projectName" placeholder="Enter project name" maxlength="60">
+    <button class="gold-button" id="createProject">Create project</button>
+    <button class="secondary" id="closeModal">Cancel</button>
+  </div>
+</div>
+
+<script>
+const modal=document.getElementById("projectModal");
+const nameInput=document.getElementById("projectName");
+const projectList=document.getElementById("projectList");
+let projects=[];
+
+function escapeHTML(value){
+  return value.replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function renderProjects(){
+  document.getElementById("projectCount").textContent=
+    projects.length+(projects.length===1?" PROJECT":" PROJECTS");
+
+  if(!projects.length){
+    projectList.innerHTML=
+      '<div class="empty">Your projects will appear here when you create them.</div>';
+    return;
+  }
+
+  projectList.innerHTML=projects.map(project=>`
+    <article class="project-card">
+      <span class="status">CREATED</span>
+      <h3>${escapeHTML(project.name)}</h3>
+      <p>Created ${project.date}</p>
+    </article>
+  `).join("");
+}
+
+document.getElementById("newProject").onclick=()=>{
+  modal.classList.add("open");
+  nameInput.focus();
+};
+
+document.getElementById("closeModal").onclick=()=>{
+  modal.classList.remove("open");
+};
+
+document.getElementById("createProject").onclick=()=>{
+  const name=nameInput.value.trim();
+  if(!name){nameInput.focus();return;}
+  projects.unshift({
+    name,
+    date:new Date().toLocaleDateString()
+  });
+  renderProjects();
+  nameInput.value="";
+  modal.classList.remove("open");
+};
+
+document.querySelectorAll(".nav-item").forEach(button=>{
+  button.onclick=()=>{
+    document.querySelectorAll(".nav-item").forEach(item=>
+      item.classList.remove("active")
+    );
+    button.classList.add("active");
+
+    const titles={
+      dashboard:["Welcome to your studio.","Create, organize and manage your creative projects."],
+      projects:["My Projects","Your creative work will be organized here."],
+      images:["Image Studio","Your image creation workspace is being prepared."],
+      video:["Video Studio","Your video production workspace is being prepared."],
+      presenter:["AI Presenter","Your presenter creation workspace is being prepared."],
+      settings:["Studio Settings","Your account and studio preferences."]
+    };
+
+    document.getElementById("sectionTitle").textContent=titles[button.dataset.section][0];
+    document.getElementById("sectionDescription").textContent=titles[button.dataset.section][1];
+  };
+});
+</script>
+</body>
+</html>
